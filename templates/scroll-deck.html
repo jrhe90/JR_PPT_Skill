@@ -1,0 +1,1210 @@
+<title>Deck Template</title>
+<style>
+  /* ============================================================
+     DECK TEMPLATE · 10 pages, one per layout type
+
+     HOW TO USE
+     1. Press E in the browser to edit any text in place.
+        Changes save to this browser. Copy or Download to keep them.
+     2. To build a deck, delete the pages you don't need and
+        duplicate the ones you do (Duplicate button in edit mode).
+     3. Every visible word is a placeholder. Replace all of it.
+
+     EACH PAGE IS
+       <section class="sec" id="sNN" data-part="Nav label" data-level="section">
+         <div class="head">    eyebrow + headline + optional .sub
+         <div class="figure">  one visual element, or leave empty
+
+     SECTION vs SUB PAGE
+       data-level="section"  gets an entry in the top navigation
+       data-level="sub"      hidden from the nav; belongs to the
+                             section above it, which stays lit
+                             while you are on it
+     In edit mode each page has a Section / Sub page toggle, and
+     section pages have a field for the nav label. Both write to
+     these attributes, so they survive Copy and Download.
+
+     THE ELEVEN FIGURE KINDS
+       .lines     numbered rows            page 04
+       .cols c3   card grid (also c2, c4)  page 05
+       .aisle     two sides + middle       page 06
+       .pair      this vs that             page 06, commented
+       .versus    claim vs reality         page 06, commented
+       .nodes     pipeline steps           page 07
+       .triad     three big steps          page 07, commented
+       .ladder    widening stages          page 08
+       .weeks     labelled unit grid       page 09
+       .evalbar   proportion bar           page 09, commented
+       .radial    hub and spokes (svg)     page 09, commented
+
+     Variants live as HTML comments inside the page that owns them.
+     Uncomment one, delete the live figure above it, and you're done.
+     ============================================================ */
+
+  :root {
+    --white:  #FFFFFF;
+    --ink:    #171A20;   /* Tesla near-black */
+    --navy:   #E82127;   /* Tesla red — accent */
+    --navy-2: #B4141A;   /* deeper red, small text + hover */
+    --muted:  #5C5E62;
+    --hair:   #D0D1D2;
+    --hair-2: #EEEEEF;
+    --panel:  #F4F4F4;
+    --pending:#8E9092;
+
+    --sans: "Neue Haas Grotesk Display Pro", "Neue Haas Grotesk", "Suisse Int'l", Graphik,
+            "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+    --hero:  clamp(3rem, 10.2vw, 8.6rem);
+    --h2:    clamp(2.1rem, 4.86vw, 4.4rem);
+    --sub:   clamp(1rem, 1.31vw, 1.16rem);
+    --label: clamp(0.62rem, 0.84vw, 0.72rem);
+    --small: clamp(0.78rem, 1.02vw, 0.94rem);
+
+    --pad-x: clamp(1.4rem, 7vw, 5.8rem);
+    --tracking: 0.14em;
+
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --rev-dur: 640ms;
+    --rev-rise: 20px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    background: #FFFFFF;
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--white);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: var(--sub);
+    line-height: 1.55;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ---------------- section frame ---------------- */
+
+  .sec {
+    min-height: 100vh;
+    min-height: 100dvh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    padding: clamp(5.5rem, 13vh, 8.5rem) var(--pad-x) clamp(5rem, 11vh, 7rem);
+    display: grid;
+    grid-template-rows: auto 1fr;
+    row-gap: clamp(2rem, 6vh, 5rem);
+    position: relative;
+    background: var(--white);
+  }
+
+  .head { max-width: 62rem; }
+
+  .figure {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    min-width: 0;
+    min-height: 0;
+  }
+  .figure.center { align-items: center; text-align: center; }
+
+  /* ---------------- type ---------------- */
+
+  h1, h2 { margin: 0; font-weight: 500; letter-spacing: -0.028em; text-wrap: balance; }
+
+  /* Tesla keeps red for accents and actions — headlines stay near-black. */
+  h1 {
+    font-size: var(--hero);
+    line-height: 0.965;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    max-width: 14ch;
+  }
+
+  h2 {
+    font-size: var(--h2);
+    line-height: 0.985;
+    color: var(--ink);
+    max-width: 17ch;
+  }
+  h2.wide { max-width: 24ch; }
+
+  .sub {
+    margin: clamp(1rem, 2.4vh, 1.9rem) 0 0;
+    font-size: var(--sub);
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 42ch;
+    text-wrap: pretty;
+  }
+
+  .label {
+    font-size: var(--label);
+    font-weight: 600;
+    letter-spacing: var(--tracking);
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .label.navy { color: var(--navy); }
+
+  .principle {
+    margin: 0;
+    font-size: clamp(1.7rem, 3.6vw, 3.2rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.026em;
+    color: var(--ink);
+    max-width: 22ch;
+    text-wrap: balance;
+  }
+
+  p { margin: 0; }
+  strong { font-weight: 600; color: var(--ink); }
+
+  /* ---------------- scroll reveal ----------------
+     Everything lives inside no-preference, so the reduced-motion
+     path is simply the static page — nothing to override. */
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sec [data-r] {
+      opacity: 0;
+      transform: translateY(var(--rev-rise));
+      transition: opacity var(--rev-dur) var(--ease),
+                  transform var(--rev-dur) var(--ease);
+    }
+    .sec.in [data-r] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* ---------------- numbered lines ---------------- */
+
+  .lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; max-width: 52rem; width: 100%; }
+  .lines li {
+    display: grid;
+    grid-template-columns: 3.2em 1fr;
+    gap: 1.4em;
+    align-items: baseline;
+    padding: clamp(0.65rem, 1.7vh, 1.15rem) 0;
+    border-top: 1px solid var(--hair-2);
+    font-size: clamp(1rem, 1.5vw, 1.35rem);
+    color: var(--ink);
+  }
+  .lines li:last-child { border-bottom: 1px solid var(--hair-2); }
+  .lines li .n {
+    font-size: var(--label);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+  }
+  .lines li .t { min-width: 0; }
+  .lines li .t em { font-style: normal; color: var(--muted); }
+
+  /* ---------------- column blocks (no fills) ---------------- */
+
+  .cols { display: grid; gap: clamp(1.4rem, 3.4vw, 3.4rem); width: 100%; }
+  .cols.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cols.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .block { display: flex; flex-direction: column; gap: 0.75em; border-top: 1px solid var(--ink); padding-top: clamp(0.8rem, 1.8vh, 1.2rem); min-width: 0; }
+  .block.faint { border-top-color: var(--hair); }
+  .block .b-n { font-size: var(--label); font-weight: 600; letter-spacing: var(--tracking); text-transform: uppercase; color: var(--navy); }
+  .block .b-t { font-size: clamp(1.05rem, 1.55vw, 1.4rem); font-weight: 500; letter-spacing: -0.015em; color: var(--ink); line-height: 1.2; }
+  .block .b-d { font-size: var(--small); color: var(--muted); line-height: 1.5; }
+
+  /* ---------------- node diagrams ---------------- */
+
+  .scroller { overflow-x: auto; width: 100%; }
+
+  .nodes { display: flex; align-items: stretch; gap: 0; width: 100%; min-width: 0; }
+  .nodes .node {
+    flex: 1 1 0; min-width: 8rem;
+    padding: clamp(0.9rem, 2vh, 1.5rem) clamp(0.7rem, 1.4vw, 1.2rem);
+    border-top: 1px solid var(--hair);
+    display: flex; flex-direction: column; gap: 0.45em;
+  }
+  .nodes .node .n-s { font-size: var(--label); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .nodes .node .n-t { font-size: clamp(0.95rem, 1.28vw, 1.18rem); font-weight: 500; color: var(--ink); letter-spacing: -0.012em; }
+  .nodes .node.on { border-top: 2px solid var(--navy); }
+  .nodes .node.on .n-s, .nodes .node.on .n-t { color: var(--navy); }
+
+  .triad { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: clamp(0.6rem, 1.6vw, 1.6rem); width: 100%; }
+  .triad .step { display: flex; flex-direction: column; gap: 0.5em; border-top: 2px solid var(--navy); padding-top: clamp(0.8rem, 1.8vh, 1.2rem); min-width: 0; }
+  .triad .step .s-n { font-size: var(--label); font-weight: 600; letter-spacing: var(--tracking); text-transform: uppercase; color: var(--muted); }
+  .triad .step .s-t { font-size: clamp(1.4rem, 2.6vw, 2.4rem); font-weight: 500; letter-spacing: -0.024em; line-height: 1; color: var(--ink); }
+  .triad .arr { color: var(--hair); font-size: clamp(1rem, 1.6vw, 1.4rem); }
+
+  /* radial diagram — one hub, five leaves */
+  .radial { width: 100%; max-width: 60rem; }
+  .radial svg { display: block; width: 100%; height: auto; }
+  .radial .lf { fill: var(--navy); }
+  .radial .hub-r { fill: none; stroke: var(--hair); }
+  .radial .link { stroke: var(--hair); stroke-dasharray: 4 5; fill: none; }
+  .radial .cap { fill: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: 1.5px; font-family: var(--sans); }
+
+  /* diagram draw-in: hub, then links stroke outward, then leaves, then captions */
+  @media (prefers-reduced-motion: no-preference) {
+    .radial .link {
+      stroke-dasharray: 2000;
+      stroke-dashoffset: 2000;
+      transition: stroke-dashoffset 1000ms var(--ease) 320ms;
+    }
+    .sec.in .radial .link { stroke-dashoffset: 0; }
+
+    .radial circle {
+      opacity: 0;
+      transform: scale(0.3);
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity 420ms var(--ease), transform 520ms var(--ease);
+    }
+    .sec.in .radial circle { opacity: 1; transform: scale(1); }
+    .sec.in .radial circle:nth-of-type(-n+2) { transition-delay: 100ms; }
+    .sec.in .radial circle:nth-of-type(n+3)  { transition-delay: 940ms; }
+
+    .radial .cap { opacity: 0; transition: opacity 420ms var(--ease); }
+    .sec.in .radial .cap { opacity: 1; transition-delay: 1120ms; }
+  }
+
+  /* ---------------- two-sided split ---------------- */
+
+  .aisle { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: clamp(1.2rem, 3vw, 3rem); width: 100%; }
+  .aisle .col { display: flex; flex-direction: column; gap: 1em; }
+  .aisle .col.r { text-align: right; }
+  .aisle .col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.7em; }
+  .aisle .col li { font-size: clamp(0.95rem, 1.3vw, 1.18rem); color: var(--ink); }
+  .aisle .pivot { display: flex; flex-direction: column; align-items: center; gap: 0.6em; align-self: center; }
+  .aisle .pivot .dot { width: clamp(2.6rem, 4.6vw, 4.2rem); aspect-ratio: 1; border-radius: 50%; background: var(--navy); }
+  .aisle .pivot .cap { font-size: var(--label); font-weight: 600; letter-spacing: var(--tracking); text-transform: uppercase; color: var(--muted); }
+
+  /* ---------------- SOP vs reality ---------------- */
+
+  .versus { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(1.6rem, 4vw, 4rem); width: 100%; align-items: start; }
+  .steps { display: flex; flex-direction: column; margin-top: 1rem; }
+  .steps .s { border-top: 1px solid var(--hair-2); padding: 0.8em 0; font-size: var(--small); color: var(--muted); }
+  .steps .s:last-child { border-bottom: 1px solid var(--hair-2); }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1rem; }
+  .chips span { border: 1px solid var(--hair); color: var(--ink); padding: 0.4em 0.75em; font-size: var(--small); line-height: 1.2; }
+
+  /* ---------------- ladder ---------------- */
+
+  .ladder { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; max-width: 56rem; }
+  .ladder .rung { display: grid; grid-template-columns: 3.2em 1fr; gap: 1.2em; align-items: center; border-top: 2px solid var(--navy); padding: clamp(0.6rem, 1.5vh, 1rem) 0 0; }
+  .ladder .rung .lv { font-size: var(--label); font-weight: 600; letter-spacing: 0.1em; color: var(--navy); }
+  .ladder .rung .lb { font-size: clamp(1rem, 1.4vw, 1.25rem); color: var(--ink); }
+  .ladder .rung:nth-child(1) { width: 46%; min-width: 14rem; }
+  .ladder .rung:nth-child(2) { width: 64%; min-width: 16rem; }
+  .ladder .rung:nth-child(3) { width: 82%; min-width: 18rem; }
+  .ladder .rung:nth-child(4) { width: 100%; }
+
+  /* ---------------- eval bar ---------------- */
+
+  .evalwrap { width: 100%; max-width: 56rem; display: flex; flex-direction: column; gap: 1rem; }
+  .evalbar { display: flex; height: clamp(1.6rem, 3vh, 2.4rem); }
+  .evalbar span { display: block; }
+  .evalbar .pass { flex: 41; background: var(--navy); }
+  .evalbar .f1 { flex: 5; background: var(--navy-2); opacity: 0.45; }
+  .evalbar .f2 { flex: 4; background: var(--hair); }
+  .evalkey { display: flex; gap: clamp(1.2rem, 3vw, 2.6rem); flex-wrap: wrap; font-size: var(--label); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .evalkey b { color: var(--ink); }
+
+  /* ---------------- pair ---------------- */
+
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.4rem, 4vw, 4rem); width: 100%; }
+  .pair .p { display: flex; flex-direction: column; gap: 0.9em; border-top: 2px solid var(--hair); padding-top: 1rem; }
+  .pair .p.good { border-top-color: var(--navy); }
+  .pair .p .p-l { font-size: var(--label); font-weight: 600; letter-spacing: var(--tracking); text-transform: uppercase; color: var(--muted); }
+  .pair .p.good .p-l { color: var(--navy); }
+  .pair .p .p-q { font-size: clamp(1.05rem, 1.5vw, 1.35rem); line-height: 1.35; color: var(--ink); letter-spacing: -0.012em; }
+
+  /* ---------------- rule ---------------- */
+
+  .rulecard { max-width: 46rem; display: flex; flex-direction: column; gap: 0.9em; border-top: 2px solid var(--navy); padding-top: clamp(1rem, 2.4vh, 1.6rem); }
+  .rulecard .r-l { font-size: var(--label); font-weight: 600; letter-spacing: var(--tracking); text-transform: uppercase; color: var(--navy); }
+  .rulecard .r-t { font-size: clamp(1.3rem, 2.5vw, 2.2rem); font-weight: 500; line-height: 1.18; letter-spacing: -0.022em; color: var(--ink); }
+
+  /* ---------------- 30 days ---------------- */
+
+  .weeks { display: flex; flex-direction: column; width: 100%; max-width: 62rem; }
+  .weekrow { display: grid; grid-template-columns: minmax(10rem, 16rem) 1fr; gap: clamp(1rem, 2.6vw, 2.2rem); align-items: center; padding: clamp(0.6rem, 1.6vh, 1rem) 0; border-top: 1px solid var(--hair-2); }
+  .weekrow:last-child { border-bottom: 1px solid var(--hair-2); }
+  .weekrow .w-n { display: block; font-size: var(--label); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .weekrow .w-t { font-size: clamp(0.98rem, 1.3vw, 1.2rem); font-weight: 500; color: var(--ink); letter-spacing: -0.012em; }
+  .days { display: flex; gap: 0.28rem; min-width: 0; }
+  .days .d {
+    flex: 1 1 0; aspect-ratio: 1; min-width: 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: clamp(0.56rem, 0.8vw, 0.76rem); font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    border: 1px solid var(--hair); color: var(--muted);
+  }
+  .days .d.check { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+  .checkpoint { display: flex; flex-direction: column; gap: 0.35em; border-top: 2px solid var(--ink); padding-top: 0.9rem; max-width: 42ch; margin-top: clamp(1rem, 2.6vh, 1.8rem); }
+  .checkpoint .cp-l { font-size: var(--label); font-weight: 600; letter-spacing: var(--tracking); text-transform: uppercase; color: var(--muted); }
+  .checkpoint .cp-t { font-size: clamp(0.98rem, 1.3vw, 1.2rem); color: var(--ink); }
+
+  /* ---------------- cover ---------------- */
+
+  .cover { grid-template-rows: 1fr auto; place-items: center; text-align: center; }
+  .cover .head { display: flex; flex-direction: column; align-items: center; gap: clamp(1.2rem, 3vh, 2.2rem); max-width: none; }
+  .cover h1 { max-width: 15ch; }
+  .cover .sub { max-width: 46ch; margin-top: 0; }
+  .cover-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1.4rem, 4vw, 4rem); }
+  .cover-meta .m { display: flex; flex-direction: column; gap: 0.3em; }
+  .cover-meta .m .k { font-size: var(--label); font-weight: 600; letter-spacing: var(--tracking); text-transform: uppercase; color: var(--muted); }
+  .cover-meta .m .v { font-size: var(--small); color: var(--ink); }
+
+  .scrollcue { font-size: var(--label); font-weight: 600; letter-spacing: var(--tracking); text-transform: uppercase; color: var(--muted); }
+  @media (prefers-reduced-motion: no-preference) {
+    .scrollcue .a { display: inline-block; animation: bob 2.2s ease-in-out infinite; }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(0.3em); } }
+  }
+
+  /* ---------------- chrome ---------------- */
+
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 1.5rem;
+    padding: clamp(0.9rem, 2.2vh, 1.6rem) var(--pad-x);
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: saturate(180%) blur(8px);
+    z-index: 30;
+  }
+  .brand { display: flex; align-items: center; gap: 0.65em; font-size: var(--small); font-weight: 500; color: var(--ink); letter-spacing: -0.01em; }
+  .brand .mark { width: 1.6em; height: 1.6em; background: var(--navy); color: #fff; display: grid; place-items: center; font-size: 0.85em; font-weight: 600; border-radius: 3px; }
+  .parts { display: flex; gap: clamp(0.5rem, 1.4vw, 1.4rem); }
+
+  /* Full names on wide screens, numbers when space runs out. */
+  .parts button .nn { display: none; font-variant-numeric: tabular-nums; }
+  @media (max-width: 1180px) {
+    .parts button .nt { display: none; }
+    .parts button .nn { display: inline; }
+  }
+  .parts button {
+    background: none; border: 0; padding: 0.35em 0 0.5em; cursor: pointer;
+    font-family: inherit; font-size: var(--label); font-weight: 600;
+    letter-spacing: var(--tracking); text-transform: uppercase; color: var(--muted);
+    border-bottom: 2px solid transparent; white-space: nowrap;
+    transition: color 0.35s var(--ease), border-color 0.35s var(--ease);
+  }
+  .parts button:hover { color: var(--ink); }
+  .parts button.on { color: var(--ink); border-bottom-color: var(--navy); }
+  .parts button:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+
+  .pager { position: fixed; right: var(--pad-x); bottom: clamp(1.1rem, 3vh, 2rem); display: flex; gap: 0.4rem; z-index: 30; }
+  .pager button {
+    width: 2.3rem; height: 2.3rem; display: grid; place-items: center;
+    background: rgba(255,255,255,0.9); border: 1px solid var(--hair);
+    color: var(--ink); cursor: pointer; font-size: 0.95rem; font-family: inherit;
+    transition: border-color 0.35s var(--ease), color 0.35s var(--ease), background 0.35s var(--ease);
+  }
+  .pager button:hover:not(:disabled) { border-color: var(--navy); color: var(--navy); }
+  .pager button:disabled { color: var(--hair); cursor: default; border-color: var(--hair-2); opacity: 0.55; }
+  .pager button:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+  .secno {
+    position: fixed; left: var(--pad-x); bottom: clamp(1.1rem, 3vh, 2rem);
+    font-size: var(--label); font-weight: 600; letter-spacing: 0.14em;
+    color: var(--muted); font-variant-numeric: tabular-nums; z-index: 30;
+    pointer-events: none;
+  }
+  .secno b { color: var(--ink); font-weight: 600; }
+
+  /* --------- small red text uses the deeper red for contrast ---------
+     #E82127 is right for fills, borders and large type, but thin
+     uppercase labels need more weight against white. */
+  .label.navy,
+  .lines li .n,
+  .block .b-n,
+  .ladder .rung .lv,
+  .pair .p.good .p-l,
+  .rulecard .r-l,
+  .nodes .node.on .n-s { color: var(--navy-2); }
+
+  /* ---------------- edit mode ---------------- */
+
+  .bar {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.55rem var(--pad-x);
+    background: var(--ink); color: #fff;
+    z-index: 60;
+    font-size: var(--label); font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    transform: translateY(100%);
+    transition: transform 0.35s var(--ease);
+  }
+  .editing .bar { transform: none; }
+  .bar .spacer { flex: 1; }
+  .bar .status { text-transform: none; letter-spacing: 0.02em; font-weight: 400; opacity: 0.7; }
+  .bar button {
+    font: inherit; letter-spacing: inherit; text-transform: inherit;
+    background: transparent; color: #fff;
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 0.45em 0.9em; cursor: pointer;
+    transition: background 0.25s var(--ease), border-color 0.25s var(--ease);
+  }
+  .bar button:hover { background: rgba(255,255,255,0.14); border-color: #fff; }
+  .bar button.danger:hover { background: var(--navy); border-color: var(--navy); }
+  .bar button:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+  .editmark {
+    position: fixed; right: var(--pad-x); bottom: 0; z-index: 61;
+    background: var(--navy); color: #fff;
+    font-size: var(--label); font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.4em 0.8em;
+    transform: translateY(100%);
+    transition: transform 0.35s var(--ease);
+  }
+  .editing .editmark { transform: translateY(-2.6rem); }
+
+  .editing [contenteditable] { outline: 1px dashed transparent; outline-offset: 4px; border-radius: 1px; }
+  .editing [contenteditable]:hover { outline-color: var(--hair); }
+  .editing [contenteditable]:focus { outline: 2px solid var(--navy); outline-offset: 4px; }
+
+  .editing .sec { padding-bottom: clamp(6rem, 12vh, 8rem); }
+  .editing .sec[data-level="sub"] { box-shadow: inset 4px 0 0 var(--hair); }
+
+  .editing .sec::after {
+    content: attr(id) " · " attr(data-level);
+    position: absolute; left: var(--pad-x); top: clamp(3.6rem, 8vh, 5rem);
+    font-size: var(--label); font-weight: 600; letter-spacing: 0.12em;
+    color: var(--navy); text-transform: uppercase;
+  }
+
+  .sectools { display: none; }
+  .editing .sectools {
+    display: flex; gap: 0.35rem;
+    position: absolute; right: var(--pad-x); top: clamp(3.4rem, 8vh, 4.8rem);
+    z-index: 5;
+  }
+  .editing .sectools button {
+    font-family: inherit; font-size: var(--label); font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    background: var(--white); color: var(--muted);
+    border: 1px solid var(--hair); padding: 0.35em 0.7em; cursor: pointer;
+    transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+  }
+  .editing .sectools button:hover { color: var(--navy); border-color: var(--navy); }
+
+  /* level toggle + nav label field */
+  .editing .sectools .lvl.on { color: var(--white); background: var(--navy); border-color: var(--navy); }
+  .editing .sectools input {
+    font-family: inherit; font-size: var(--label); font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    background: var(--white); color: var(--ink);
+    border: 1px solid var(--hair); padding: 0.35em 0.6em; width: 8.5rem;
+  }
+  .editing .sectools input:focus { outline: none; border-color: var(--navy); }
+  .editing .sectools input[hidden] { display: none; }
+
+  /* placeholders read as template slots, not as errors */
+  .todo {
+    display: inline-block;
+    font-size: var(--label); font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--pending);
+    border: 1px dashed var(--hair);
+    background: var(--panel);
+    padding: 0.45em 0.8em;
+    max-width: 100%;
+  }
+
+  /* ---------------- responsive ---------------- */
+
+  @media (max-width: 1000px) {
+    .parts { display: none; }
+  }
+  @media (max-width: 900px) {
+    .cols.c4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .cols.c3, .cols.c2, .pair, .versus { grid-template-columns: 1fr; }
+    .aisle { grid-template-columns: 1fr; }
+    .aisle .col.r { text-align: left; }
+    .aisle .pivot { align-self: start; }
+    .triad { grid-template-columns: 1fr; }
+    .triad .arr { display: none; }
+    .nodes { flex-direction: column; }
+    .ladder .rung { width: 100% !important; min-width: 0; }
+    .weekrow { grid-template-columns: 1fr; gap: 0.6rem; }
+  }
+  @media (max-width: 620px) {
+    .cols.c4 { grid-template-columns: 1fr; }
+    html { scroll-snap-type: none; }
+    .sec { min-height: auto; padding-top: clamp(5rem, 15vh, 6.5rem); padding-bottom: clamp(3.5rem, 10vh, 5rem); }
+    .secno, .pager { position: static; }
+    .pager { justify-content: flex-end; padding: 0 var(--pad-x) 2rem; }
+    .secno { display: none; }
+  }
+  @media (max-height: 620px) and (min-width: 621px) {
+    html { scroll-snap-type: none; }
+    .sec { min-height: auto; }
+  }
+</style>
+
+<header class="topbar">
+  <span class="brand"><span class="mark">D</span> Deck Template</span>
+  <nav class="parts" id="parts" aria-label="Sections"></nav>
+</header>
+
+<div class="secno"><b id="cur">01</b> / <span id="tot">10</span></div>
+
+<div class="pager">
+  <button type="button" id="up" aria-label="Previous section">↑</button>
+  <button type="button" id="down" aria-label="Next section">↓</button>
+</div>
+
+<span class="editmark">Editing</span>
+
+<div class="bar" id="bar">
+  <button type="button" id="doneBtn">Done · E</button>
+  <span class="spacer"></span>
+  <span class="status" id="status">Changes save to this browser</span>
+  <button type="button" id="copyBtn">Copy HTML</button>
+  <button type="button" id="exportBtn">Download</button>
+  <button type="button" id="resetBtn" class="danger">Reset</button>
+</div>
+
+<main>
+
+  <!-- ========== 01 · COVER ========== -->
+  <section class="sec cover" id="s01" data-part="Cover" data-level="section">
+    <div class="head">
+      <span class="label">Eyebrow · 4 words max</span>
+      <h1>Deck title goes here</h1>
+      <p class="sub">One line saying what this deck is. Twenty words maximum. Delete it if the title carries alone.</p>
+    </div>
+    <div class="figure center">
+      <div class="cover-meta">
+        <div class="m"><span class="k">Label</span><span class="v">Value</span></div>
+        <div class="m"><span class="k">Label</span><span class="v">Value</span></div>
+        <div class="m"><span class="k">Label</span><span class="v">Value</span></div>
+      </div>
+      <p class="scrollcue" style="margin-top:2.5rem">Scroll <span class="a">↓</span></p>
+    </div>
+  </section>
+
+  <!-- ========== 02 · STATEMENT, HEADLINE ONLY ==========
+       The slowest beat in a deck. Use it when one idea deserves
+       the whole screen. No support line, no figure. -->
+  <section class="sec" id="s02" data-part="Statement" data-level="section">
+    <div class="head">
+      <span class="label">Eyebrow · 4 words max</span>
+      <h2>A single idea that earns the whole screen</h2>
+    </div>
+    <div class="figure"></div>
+  </section>
+
+  <!-- ========== 03 · STATEMENT + SUPPORT ========== -->
+  <section class="sec" id="s03" data-part="Support" data-level="section">
+    <div class="head">
+      <span class="label">Eyebrow · 4 words max</span>
+      <h2 class="wide">Headline, ten words maximum, no more</h2>
+      <p class="sub">One support line. Twenty words maximum. It should add a fact the headline cannot carry, not restate it.</p>
+    </div>
+    <div class="figure"></div>
+  </section>
+
+  <!-- ========== 04 · NUMBERED LIST ==========
+       Three to five rows. Any more and the type shrinks below
+       the rest of the deck. Split into two pages instead. -->
+  <section class="sec" id="s04" data-part="List" data-level="section">
+    <div class="head">
+      <h2>What this list is for</h2>
+    </div>
+    <div class="figure">
+      <ul class="lines">
+        <li><span class="n">01</span><span class="t">First row · eight words maximum</span></li>
+        <li><span class="n">02</span><span class="t">Second row · lead with <b>a bold phrase</b> if useful</span></li>
+        <li><span class="n">03</span><span class="t">Third row · keep every row the same shape</span></li>
+        <li><span class="n">04</span><span class="t">Fourth row · delete rows you do not need</span></li>
+        <li><span class="n">05</span><span class="t">Fifth row · five is the practical ceiling</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== 05 · CARD GRID ==========
+       Swap cols c3 for c2 or c4 to change the column count.
+       Twelve words per card is the limit before it reads as prose. -->
+  <section class="sec" id="s05" data-part="Grid" data-level="section">
+    <div class="head">
+      <h2>What the group of cards shows</h2>
+    </div>
+    <div class="figure">
+      <div class="cols c3">
+        <div class="block">
+          <span class="b-n">Label</span>
+          <span class="b-t">Card title</span>
+          <span class="b-d">One sentence. Twelve words is the ceiling here.</span>
+        </div>
+        <div class="block">
+          <span class="b-n">Label</span>
+          <span class="b-t">Card title</span>
+          <span class="b-d">Keep all cards the same shape and length.</span>
+        </div>
+        <div class="block">
+          <span class="b-n">Label</span>
+          <span class="b-t">Card title</span>
+          <span class="b-d">Three reads best. Four is tight. Two feels sparse.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 06 · TWO-SIDED SPLIT ==========
+       For anything with two halves and a meeting point.
+       Two alternatives are commented below: swap either in. -->
+  <section class="sec" id="s06" data-part="Split" data-level="section">
+    <div class="head">
+      <h2 class="wide">The tension between two things</h2>
+    </div>
+    <div class="figure">
+      <div class="aisle">
+        <div class="col">
+          <span class="label navy">Left side</span>
+          <ul>
+            <li>First point on this side</li>
+            <li>Second point, same length</li>
+            <li>Third point, keep it short</li>
+          </ul>
+        </div>
+        <div class="pivot"><span class="dot"></span><span class="cap">Middle</span></div>
+        <div class="col r">
+          <span class="label navy">Right side</span>
+          <ul>
+            <li>First point on this side</li>
+            <li>Second point, same length</li>
+            <li>Third point, keep it short</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- VARIANT A · this vs that, no middle
+      <div class="pair">
+        <div class="p"><span class="p-l">The weaker option</span><span class="p-q">Quote or phrasing that does not work.</span></div>
+        <div class="p good"><span class="p-l">The better option</span><span class="p-q">Quote or phrasing that does work.</span></div>
+      </div>
+      -->
+
+      <!-- VARIANT B · tidy claim vs messy reality
+      <div class="versus">
+        <div>
+          <span class="label">What is claimed</span>
+          <div class="steps">
+            <div class="s">Step one, as documented</div>
+            <div class="s">Step two, as documented</div>
+            <div class="s">Step three, as documented</div>
+          </div>
+        </div>
+        <div>
+          <span class="label">What is true</span>
+          <div class="chips">
+            <span>short fragment</span>
+            <span>another fragment</span>
+            <span>eight to twelve of these</span>
+            <span>each one three or four words</span>
+            <span>the mess is the point</span>
+          </div>
+        </div>
+      </div>
+      -->
+    </div>
+  </section>
+
+  <!-- ========== 07 · PIPELINE ==========
+       Four to six steps. Mark the important one with class "on".
+       A three-step variant is commented below. -->
+  <section class="sec" id="s07" data-part="Pipeline" data-level="section">
+    <div class="head">
+      <h2 class="wide">The sequence, start to finish</h2>
+    </div>
+    <div class="figure">
+      <div class="scroller">
+        <div class="nodes">
+          <div class="node"><span class="n-s">01</span><span class="n-t">First</span></div>
+          <div class="node"><span class="n-s">02</span><span class="n-t">Second</span></div>
+          <div class="node on"><span class="n-s">03 · Note</span><span class="n-t">Emphasised</span></div>
+          <div class="node"><span class="n-s">04</span><span class="n-t">Fourth</span></div>
+          <div class="node"><span class="n-s">05</span><span class="n-t">Fifth</span></div>
+          <div class="node"><span class="n-s">06</span><span class="n-t">Last</span></div>
+        </div>
+      </div>
+
+      <!-- VARIANT · three big steps with arrows
+      <div class="triad">
+        <div class="step"><span class="s-n">Phase 01</span><span class="s-t">First</span><span class="b-d">One line on what happens here.</span></div>
+        <span class="arr">→</span>
+        <div class="step"><span class="s-n">Phase 02</span><span class="s-t">Second</span><span class="b-d">One line on what happens here.</span></div>
+        <span class="arr">→</span>
+        <div class="step"><span class="s-n">Phase 03</span><span class="s-t">Third</span><span class="b-d">One line on what happens here.</span></div>
+      </div>
+      -->
+    </div>
+  </section>
+
+  <!-- ========== 08 · LADDER ==========
+       Rungs widen as they descend, so use it for things that
+       escalate: stages, maturity, increasing commitment. -->
+  <section class="sec" id="s08" data-part="Ladder" data-level="section">
+    <div class="head">
+      <h2>Something that escalates in stages</h2>
+    </div>
+    <div class="figure">
+      <div class="ladder">
+        <div class="rung"><span class="lv">01</span><span class="lb">Narrowest first stage</span></div>
+        <div class="rung"><span class="lv">02</span><span class="lb">Second stage</span></div>
+        <div class="rung"><span class="lv">03</span><span class="lb">Third stage</span></div>
+        <div class="rung"><span class="lv">04</span><span class="lb">Widest final stage</span></div>
+      </div>
+      <p class="sub" style="margin-top:2rem">Optional line under the figure. Delete if the ladder speaks for itself.</p>
+    </div>
+  </section>
+
+  <!-- ========== 09 · DATA FIGURE ==========
+       A labelled grid of units. Two alternatives are commented
+       below: a proportion bar, and a hub-and-spokes diagram. -->
+  <section class="sec" id="s09" data-part="Data" data-level="section">
+    <div class="head">
+      <h2>What the numbers show</h2>
+    </div>
+    <div class="figure">
+      <div class="weeks">
+        <div class="weekrow">
+          <span><span class="w-n">Group one · units 1–7</span><span class="w-t">Label for this group</span></span>
+          <div class="days"><span class="d">1</span><span class="d">2</span><span class="d">3</span><span class="d">4</span><span class="d">5</span><span class="d">6</span><span class="d check">7</span></div>
+        </div>
+        <div class="weekrow">
+          <span><span class="w-n">Group two · units 8–14</span><span class="w-t">Label for this group</span></span>
+          <div class="days"><span class="d">8</span><span class="d">9</span><span class="d">10</span><span class="d">11</span><span class="d">12</span><span class="d">13</span><span class="d check">14</span></div>
+        </div>
+        <div class="weekrow">
+          <span><span class="w-n">Group three · units 15–21</span><span class="w-t">Label for this group</span></span>
+          <div class="days"><span class="d">15</span><span class="d">16</span><span class="d">17</span><span class="d">18</span><span class="d">19</span><span class="d">20</span><span class="d check">21</span></div>
+        </div>
+      </div>
+
+      <!-- VARIANT A · proportion bar. Flex values are the ratio.
+      <div class="evalwrap">
+        <div class="evalbar"><span class="pass"></span><span class="f1"></span><span class="f2"></span></div>
+        <div class="evalkey">
+          <span><b>41</b> first category</span>
+          <span><b>5</b> second category</span>
+          <span><b>4</b> third category</span>
+        </div>
+      </div>
+      -->
+
+      <!-- VARIANT B · one hub feeding several nodes
+      <div class="radial">
+        <svg viewBox="0 0 900 300" role="img" aria-label="One source feeding five destinations">
+          <path class="link" d="M450 96 L110 214 M450 96 L280 214 M450 96 L450 214 M450 96 L620 214 M450 96 L790 214"></path>
+          <circle class="hub-r" cx="450" cy="70" r="46"></circle>
+          <circle class="lf" cx="450" cy="70" r="34"></circle>
+          <text class="cap" x="450" y="140" text-anchor="middle">THE SOURCE</text>
+          <circle class="lf" cx="110" cy="222" r="11"></circle>
+          <circle class="lf" cx="280" cy="222" r="11"></circle>
+          <circle class="lf" cx="450" cy="222" r="11"></circle>
+          <circle class="lf" cx="620" cy="222" r="11"></circle>
+          <circle class="lf" cx="790" cy="222" r="11"></circle>
+          <text class="cap" x="110" y="266" text-anchor="middle">ONE</text>
+          <text class="cap" x="280" y="266" text-anchor="middle">TWO</text>
+          <text class="cap" x="450" y="266" text-anchor="middle">THREE</text>
+          <text class="cap" x="620" y="266" text-anchor="middle">FOUR</text>
+          <text class="cap" x="790" y="266" text-anchor="middle">FIVE</text>
+        </svg>
+      </div>
+      -->
+    </div>
+  </section>
+
+  <!-- ========== 10 · CLOSE ==========
+       One rule, stated once. Swap the rulecard for a .principle
+       paragraph if you want a quieter ending. -->
+  <section class="sec" id="s10" data-part="Close" data-level="section">
+    <div class="head">
+      <span class="label navy">Close</span>
+    </div>
+    <div class="figure">
+      <div class="rulecard">
+        <span class="r-l">Label for the rule</span>
+        <span class="r-t">The one sentence you want people to leave holding.</span>
+      </div>
+
+      <!-- VARIANT · quieter close, no box
+      <p class="principle">A sentence set large and plain, with nothing around it.</p>
+      -->
+    </div>
+  </section>
+
+</main>
+
+<script>
+  (function () {
+    var STORE   = 'fde-deck-template-v1';
+    var main    = document.querySelector('main');
+    var partsNav = document.getElementById('parts');
+    var curEl   = document.getElementById('cur');
+    var totEl   = document.getElementById('tot');
+    var upBtn   = document.getElementById('up');
+    var downBtn = document.getElementById('down');
+    var statusEl = document.getElementById('status');
+
+    /* Text you can click and type into. Structure (sections, grids,
+       diagrams) is edited in the HTML, not in the browser. */
+    var EDITABLE = [
+      'h1', 'h2', '.sub', '.label', '.principle',
+      '.b-n', '.b-t', '.b-d', '.n-s', '.n-t', '.s-n', '.s-t',
+      '.lv', '.lb', '.p-l', '.p-q', '.r-l', '.r-t',
+      '.cp-l', '.cp-t', '.w-n', '.w-t', '.m .k', '.m .v',
+      '.lines .t', '.lines .n', '.chips span', '.steps .s',
+      '.evalkey span', '.mid .m-t', '.pivot .cap', '.scrollcue'
+    ].join(',');
+
+    var GROUPS = [
+      '.lines li', '.cols .block', '.nodes .node', '.triad .step',
+      '.ladder .rung', '.weeks .weekrow', '.pair .p', '.steps .s',
+      '.chips span', '.cover-meta .m'
+    ];
+
+    var secs = [], navBtns = [], index = -1;
+    var revealIO = null, activeIO = null;
+    var editing = false;
+
+    /* ---------- restore saved edits before anything measures ---------- */
+    try {
+      var saved = localStorage.getItem(STORE);
+      if (saved) main.innerHTML = saved;
+    } catch (e) { /* storage unavailable — run from source */ }
+
+    /* ---------- reveal tagging ---------- */
+    function tagReveal(sec) {
+      var seq = [];
+      var head = sec.querySelector('.head');
+      if (head) seq = seq.concat([].slice.call(head.children));
+      var groupStart = seq.length;
+      var fig = sec.querySelector('.figure');
+
+      if (fig) {
+        var group = null;
+        for (var i = 0; i < GROUPS.length; i++) {
+          var found = fig.querySelectorAll(GROUPS[i]);
+          if (found.length > 1) { group = [].slice.call(found); break; }
+        }
+        if (group) {
+          seq = seq.concat(group);
+          [].slice.call(fig.children).forEach(function (el) {
+            if (group.indexOf(el) === -1 && !el.contains(group[0])) seq.push(el);
+          });
+        } else {
+          seq = seq.concat([].slice.call(fig.children));
+        }
+      }
+
+      seq.forEach(function (el, i) {
+        var delay = i < groupStart ? i * 80 : groupStart * 80 + 40 + (i - groupStart) * 45;
+        el.setAttribute('data-r', '');
+        el.style.transitionDelay = Math.min(delay, 600) + 'ms';
+      });
+    }
+
+    function reveal(sec) { sec.classList.add('in'); }
+
+    /* ---------- section tools (edit mode only) ---------- */
+    function addTools(sec) {
+      var old = sec.querySelector(':scope > .sectools');
+      if (old) old.remove();                       // always rebuild, so state is current
+
+      var isSection = sec.dataset.level !== 'sub';
+      var d = document.createElement('div');
+      d.className = 'sectools';
+
+      var lvl = document.createElement('button');
+      lvl.type = 'button';
+      lvl.className = 'lvl' + (isSection ? ' on' : '');
+      lvl.dataset.act = 'lvl';
+      lvl.textContent = isSection ? 'Section' : 'Sub page';
+      lvl.title = isSection
+        ? 'Shown in the top navigation. Click to make it a sub page.'
+        : 'Hidden from the top navigation. Click to make it a section.';
+
+      var name = document.createElement('input');
+      name.type = 'text';
+      name.className = 'navname';
+      name.value = sec.dataset.part || '';
+      name.placeholder = 'Nav label';
+      name.title = 'Name shown in the top navigation';
+      if (!isSection) name.hidden = true;
+
+      var dup = document.createElement('button');
+      dup.type = 'button'; dup.dataset.act = 'dup'; dup.textContent = 'Duplicate';
+
+      var del = document.createElement('button');
+      del.type = 'button'; del.dataset.act = 'del'; del.textContent = 'Delete';
+
+      d.appendChild(lvl); d.appendChild(name); d.appendChild(dup); d.appendChild(del);
+      sec.appendChild(d);
+    }
+
+    /* ---------- build / rebuild everything ---------- */
+    function setup() {
+      secs = [].slice.call(main.querySelectorAll('.sec'));
+      if (!secs.length) return;
+
+      // stable, sequential ids so "s07" always means the 7th section
+      secs.forEach(function (s, i) {
+        s.id = 's' + String(i + 1).padStart(2, '0');
+        if (!s.dataset.level) s.dataset.level = 'section';   // default for hand-written pages
+        addTools(s);
+        tagReveal(s);
+      });
+
+      totEl.textContent = String(secs.length).padStart(2, '0');
+
+      if (revealIO) revealIO.disconnect();
+      if (activeIO) activeIO.disconnect();
+
+      reveal(secs[0]);   // the cover never waits on an observer
+
+      if ('IntersectionObserver' in window) {
+        var ioFired = false;
+        revealIO = new IntersectionObserver(function (entries) {
+          ioFired = true;
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            reveal(e.target);
+            revealIO.unobserve(e.target);
+          });
+        }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+        secs.forEach(function (s) { revealIO.observe(s); });
+
+        // keys off whether the observer ever delivered, not off how
+        // many sections show — one revealed section is correct at rest
+        setTimeout(function () { if (!ioFired) secs.forEach(reveal); }, 1500);
+
+        activeIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) setActive(secs.indexOf(e.target));
+          });
+        }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+        secs.forEach(function (s) { activeIO.observe(s); });
+      } else {
+        secs.forEach(reveal);
+      }
+
+      buildNav();
+      if (editing) { secs.forEach(reveal); applyEditable(true); }
+      setActive(0, true);
+    }
+
+    /* Only section-level pages get a nav entry. Sub pages belong to
+       the section above them and are reached by scrolling. */
+    function buildNav() {
+      partsNav.innerHTML = '';
+      navBtns = [];
+      secs.forEach(function (s, i) {
+        if (s.dataset.level === 'sub') return;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.target = i;
+        var num = document.createElement('span');
+        num.className = 'nn';
+        num.textContent = String(navBtns.length + 1).padStart(2, '0');
+        var txt = document.createElement('span');
+        txt.className = 'nt';
+        txt.textContent = s.dataset.part || ('Page ' + (i + 1));
+        b.appendChild(num);
+        b.appendChild(txt);
+        b.title = txt.textContent + ' · page ' + (i + 1);
+        b.addEventListener('click', function () { goTo(i); });
+        partsNav.appendChild(b);
+        navBtns.push(b);
+      });
+    }
+
+    function goTo(i) {
+      i = Math.max(0, Math.min(secs.length - 1, i));
+      secs[i].scrollIntoView({ block: 'start' });
+    }
+
+    function setActive(i, force) {
+      if (i < 0 || i >= secs.length) return;
+      if (i === index && !force) return;
+      index = i;
+      curEl.textContent = String(i + 1).padStart(2, '0');
+      // a sub page keeps its parent section lit in the nav
+      var live = -1;
+      navBtns.forEach(function (b, n) { if (+b.dataset.target <= i) live = n; });
+      navBtns.forEach(function (b, n) { b.classList.toggle('on', n === live); });
+      upBtn.disabled = i === 0;
+      downBtn.disabled = i === secs.length - 1;
+    }
+
+    /* ---------- edit mode ---------- */
+    function applyEditable(on) {
+      main.querySelectorAll(EDITABLE).forEach(function (el) {
+        if (on) el.setAttribute('contenteditable', 'true');
+        else el.removeAttribute('contenteditable');
+      });
+    }
+
+    function setEditing(on) {
+      editing = on;
+      document.documentElement.classList.toggle('editing', on);
+      applyEditable(on);
+      if (on) secs.forEach(reveal);   // nothing hidden while editing
+      note(on ? 'Changes save to this browser' : '');
+    }
+
+    var noteTimer;
+    function note(msg) {
+      statusEl.textContent = msg;
+      clearTimeout(noteTimer);
+      if (msg && msg !== 'Changes save to this browser') {
+        noteTimer = setTimeout(function () {
+          statusEl.textContent = 'Changes save to this browser';
+        }, 2600);
+      }
+    }
+
+    /* ---------- persistence ---------- */
+    function cleanClone(node) {
+      var c = node.cloneNode(true);
+      c.querySelectorAll('.sectools').forEach(function (n) { n.remove(); });
+      c.querySelectorAll('[contenteditable]').forEach(function (n) { n.removeAttribute('contenteditable'); });
+      c.querySelectorAll('[data-r]').forEach(function (n) {
+        n.removeAttribute('data-r');
+        n.style.transitionDelay = '';
+        if (!n.getAttribute('style')) n.removeAttribute('style');
+      });
+      c.querySelectorAll('.sec').forEach(function (n) { n.classList.remove('in'); });
+      return c;
+    }
+
+    var saveTimer;
+    function save() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(function () {
+        try {
+          localStorage.setItem(STORE, cleanClone(main).innerHTML);
+          note('Saved');
+        } catch (e) {
+          note('Could not save — use Copy or Download');
+        }
+      }, 450);
+    }
+
+    function fullHTML() {
+      var doc = cleanClone(document.documentElement);
+      doc.classList.remove('editing');
+      return '<!doctype html>\n' + doc.outerHTML;
+    }
+
+    /* ---------- wiring ---------- */
+    document.getElementById('doneBtn').addEventListener('click', function () { setEditing(false); });
+
+    document.getElementById('copyBtn').addEventListener('click', function () {
+      var html = fullHTML();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(html)
+          .then(function () { note('HTML copied to clipboard'); })
+          .catch(function () { note('Clipboard blocked — try Download'); });
+      } else {
+        note('Clipboard unavailable — try Download');
+      }
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', function () {
+      try {
+        var blob = new Blob([fullHTML()], { type: 'text/html' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'deck.html';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+        note('Downloaded deck.html');
+      } catch (e) {
+        note('Download blocked here — use Copy HTML');
+      }
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', function () {
+      if (!window.confirm('Discard all edits and restore the original template?')) return;
+      try { localStorage.removeItem(STORE); } catch (e) {}
+      location.reload();
+    });
+
+    // duplicate / delete, delegated so new sections work too
+    main.addEventListener('click', function (e) {
+      var btn = e.target.closest('.sectools button');
+      if (!btn) return;
+      var sec = btn.closest('.sec');
+      if (btn.dataset.act === 'lvl') {
+        var nowSub = sec.dataset.level !== 'sub';
+        sec.dataset.level = nowSub ? 'sub' : 'section';
+        if (!nowSub && !sec.dataset.part) sec.dataset.part = 'Section';
+        setup(); save();
+        note(nowSub ? 'Now a sub page — hidden from the nav' : 'Now a section — shown in the nav');
+        return;
+      }
+      if (btn.dataset.act === 'dup') {
+        var copy = cleanClone(sec);
+        copy.removeAttribute('id');
+        sec.after(copy);
+        setup(); save();
+        note('Section duplicated');
+      } else if (secs.length > 1) {
+        sec.remove();
+        setup(); save();
+        note('Section deleted');
+      }
+    });
+
+    main.addEventListener('input', function (e) {
+      if (e.target.classList && e.target.classList.contains('navname')) {
+        var sec = e.target.closest('.sec');
+        sec.dataset.part = e.target.value;
+        buildNav();
+        setActive(index, true);
+        save();
+        return;
+      }
+      if (e.target.isContentEditable) save();
+    });
+
+    upBtn.addEventListener('click', function () { goTo(index - 1); });
+    downBtn.addEventListener('click', function () { goTo(index + 1); });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      // never hijack keys while someone is typing
+      if (e.target.isContentEditable) {
+        if (e.key === 'Escape') { e.target.blur(); setEditing(false); }
+        return;
+      }
+      if (e.key === 'e' || e.key === 'E') { e.preventDefault(); setEditing(!editing); return; }
+      if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); goTo(index + 1); }
+      else if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); goTo(index - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+      else if (e.key === 'End') { e.preventDefault(); goTo(secs.length - 1); }
+      else if (e.key === 'Escape' && editing) { setEditing(false); }
+    });
+
+    setup();
+  })();
+</script>
